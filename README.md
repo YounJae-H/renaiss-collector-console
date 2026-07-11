@@ -3,6 +3,7 @@
 Tool track prototype for **Renaiss Tech Hackathon S1: AI, Game & Tool Sprint**.
 
 **[Open Telegram Bot](https://t.me/RenaissPackBot)** ·
+**[Open Collector Guide](https://renaiss-collector-console.vercel.app/guide)** ·
 **[Operator Guide](https://github.com/YounJae-H/renaiss-collector-console/blob/main/docs/COMMAND_REFERENCE.md#dm-settings-panel)** ·
 **[Mini App Deployment](https://github.com/YounJae-H/renaiss-collector-console/blob/main/docs/MINI_APP_DEPLOYMENT.md)** ·
 **[Demo Runbook](https://github.com/YounJae-H/renaiss-collector-console/blob/main/docs/DEMO_RUNBOOK.md)** ·
@@ -45,13 +46,19 @@ docs/README.md
 
 ## Public Collector Guide
 
-The public, judge-readable operator guide is available on GitHub:
+The deployed bilingual Collector and Operator guide is available at:
+
+```text
+https://renaiss-collector-console.vercel.app/guide
+```
+
+The judge-readable command reference is also available on GitHub:
 
 ```text
 https://github.com/YounJae-H/renaiss-collector-console/blob/main/docs/COMMAND_REFERENCE.md#dm-settings-panel
 ```
 
-The interactive bilingual guide runs locally at:
+For local development, the same guide runs at:
 
 ```text
 http://127.0.0.1:3001/guide
@@ -61,14 +68,14 @@ The interactive guide requires no password. It defaults to English and its `EN |
 selection persists in the browser. The `Collector` tab covers the collector
 flow and the `Operator` tab covers community settings and runtime commands.
 The analytics dashboard at `http://127.0.0.1:3001/` remains password protected.
-The Telegram bot is live at `https://t.me/RenaissPackBot`. The interactive web
-guide is currently a local demo surface; the GitHub operator guide is the
-stable public documentation link for submission.
+The Telegram bot is live at `https://t.me/RenaissPackBot`. The Vercel guide is
+the stable public documentation and Telegram Mini App URL.
 
-The guide is browser-ready UI for a future Telegram Mini App boundary. It does
-not load the Telegram WebApp SDK or validate Telegram init data. The cards are
-fictional, off-chain, display-only records: the prototype does not mint, sign,
-take custody of, transfer, or list cards.
+The guide loads Telegram's WebApp SDK only for presentation integration such
+as `ready()`, `expand()`, theme, and viewport handling. It does not trust or
+process Telegram `initData`, authenticate collectors, or access private bot or
+database data. The cards are fictional, off-chain, display-only records: the
+prototype does not mint, sign, take custody of, transfer, or list cards.
 
 ## Demo Commands
 
@@ -264,8 +271,8 @@ Index data is beta and may be incomplete, delayed, unavailable, or changed. The 
 - No real marketplace listing.
 - BNB Chain wallet support is display-only.
 - The default dashboard mode uses fictional local demo data, not the original community database.
-- The public guide is not a hosted production deployment and does not provide
-  Telegram SDK or init-data validation.
+- The hosted public guide uses Telegram presentation APIs only and does not
+  provide identity or `initData` validation for authenticated collector data.
 
 ## IP Safety
 

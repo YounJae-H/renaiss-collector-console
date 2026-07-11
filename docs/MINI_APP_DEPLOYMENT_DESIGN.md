@@ -119,6 +119,12 @@ environment settings.
 
 ## Vercel Deployment
 
+Production deployment:
+
+```text
+https://renaiss-collector-console.vercel.app/guide
+```
+
 Create one Vercel project from the public GitHub repository with:
 
 | Setting | Value |
@@ -130,8 +136,8 @@ Create one Vercel project from the public GitHub repository with:
 | Build Command | default Next.js build |
 | Output Directory | default |
 
-The deployment must pass without a database URL. After deployment, verify the
-production `/guide` URL directly before connecting it to Telegram.
+The deployment passed without a database URL. The production `/guide` URL was
+verified directly in an ordinary browser before connecting it to Telegram.
 
 Preview deployments are for browser QA only. BotFather must receive the stable
 production URL so the menu button does not change on every commit.
@@ -142,7 +148,7 @@ Configure the existing Renaiss Pack Bot manually in BotFather:
 
 1. open the bot's menu-button settings;
 2. set the button text to `Collector Guide`;
-3. paste the verified production `/guide` URL reported by Vercel;
+3. paste `https://renaiss-collector-console.vercel.app/guide`;
 4. save the setting and reopen the bot DM;
 5. confirm the menu button opens the guide inside Telegram.
 
@@ -219,11 +225,11 @@ Manual Telegram QA:
 3. Run the full guide test, typecheck, and production build suite.
 4. Verify the local guide in desktop and mobile viewports.
 5. Commit and push the reviewed implementation.
-6. Import the GitHub repository into Vercel and deploy `dashboard`.
-7. Verify the production URL in an ordinary browser.
+6. Import the GitHub repository into Vercel and deploy `dashboard`. Complete.
+7. Verify the production URL in an ordinary browser. Complete.
 8. Configure BotFather with the production `/guide` URL.
 9. Verify Telegram mobile and desktop behavior.
-10. Update README and operator documentation with the production Mini App URL.
+10. Update README and operator documentation with the production Mini App URL. Complete.
 
 ## Future Phase
 

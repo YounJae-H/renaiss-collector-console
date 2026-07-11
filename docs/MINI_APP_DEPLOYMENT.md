@@ -4,6 +4,12 @@ The first Renaiss Mini App release is the public, read-only Collector Guide.
 It does not authenticate Telegram users, read collector data, open Campaign
 Packs, or change operator settings.
 
+Production guide:
+
+```text
+https://renaiss-collector-console.vercel.app/guide
+```
+
 ## Vercel
 
 1. Import `YounJae-H/renaiss-collector-console` from GitHub.
@@ -19,7 +25,8 @@ Vercel's encrypted environment settings.
 
 ## Production Check
 
-Open the production `/guide` URL in a normal browser before changing Telegram.
+Open `https://renaiss-collector-console.vercel.app/guide` in a normal browser
+before changing Telegram.
 Confirm:
 
 - the response uses HTTPS and returns status 200;
@@ -43,6 +50,12 @@ a preview deployment because preview URLs change between revisions.
 
 The guide calls Telegram's presentation-only `ready()` and `expand()` methods
 when the SDK is available. Direct browser access remains the fallback.
+
+Use this exact BotFather URL:
+
+```text
+https://renaiss-collector-console.vercel.app/guide
+```
 
 ## Security Boundary
 
