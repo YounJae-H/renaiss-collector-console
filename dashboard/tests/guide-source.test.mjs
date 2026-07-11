@@ -570,6 +570,7 @@ test("Telegram adapter initializes presentation without identity data", async ()
     Telegram: {
       WebApp: {
         colorScheme: "dark",
+        platform: "android",
         ready: () => calls.push("ready"),
         expand: () => calls.push("expand")
       }
@@ -579,8 +580,12 @@ test("Telegram adapter initializes presentation without identity data", async ()
   assert.deepEqual(environment, { isTelegram: true, colorScheme: "dark" });
   assert.deepEqual(calls, ["ready", "expand"]);
   assert.deepEqual(initializeTelegramWebApp({}), { isTelegram: false, colorScheme: null });
+  assert.deepEqual(
+    initializeTelegramWebApp({ Telegram: { WebApp: { platform: "unknown" } } }),
+    { isTelegram: false, colorScheme: null }
+  );
   assert.doesNotThrow(() => initializeTelegramWebApp({
-    Telegram: { WebApp: { ready: () => { throw new Error("old client"); } } }
+    Telegram: { WebApp: { platform: "ios", ready: () => { throw new Error("old client"); } } }
   }));
 });
 

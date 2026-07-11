@@ -5,6 +5,7 @@ export type TelegramEnvironment = {
 
 type TelegramWebAppLike = {
   colorScheme?: "light" | "dark";
+  platform?: string;
   ready?: () => void;
   expand?: () => void;
 };
@@ -26,7 +27,9 @@ export function initializeTelegramWebApp(
     typeof window === "undefined" ? undefined : (window as TelegramWindowLike)
 ): TelegramEnvironment {
   const webApp = scope?.Telegram?.WebApp;
-  if (!webApp) return { isTelegram: false, colorScheme: null };
+  if (!webApp?.platform || webApp.platform === "unknown") {
+    return { isTelegram: false, colorScheme: null };
+  }
 
   callIfAvailable(webApp.ready);
   callIfAvailable(webApp.expand);
