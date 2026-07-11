@@ -16,6 +16,15 @@
   letter-spacing: 0;
 }
 
+:global(html[data-telegram-mini-app="true"]) .guide {
+  --guide-bg: var(--tg-theme-bg-color, #17191c);
+  --guide-panel: var(--tg-theme-secondary-bg-color, #20242a);
+  --guide-text: var(--tg-theme-text-color, #f1f4f7);
+  --guide-muted: var(--tg-theme-hint-color, #aeb7c1);
+  min-height: var(--tg-viewport-stable-height, 100dvh);
+  padding-bottom: max(16px, env(safe-area-inset-bottom));
+}
+
 .guideLoading {
   display: grid;
   min-height: 100vh;

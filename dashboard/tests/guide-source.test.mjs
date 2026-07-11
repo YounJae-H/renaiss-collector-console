@@ -584,6 +584,21 @@ test("Telegram adapter initializes presentation without identity data", async ()
   }));
 });
 
+test("guide mounts the official Telegram SDK bridge without identity handling", () => {
+  const page = read("app/guide/page.tsx");
+  const bridge = read("components/guide/TelegramGuideBridge.tsx");
+  const styles = read("components/guide/GuideApp.module.css");
+
+  assert.match(page, /<TelegramGuideBridge\s*\/>/);
+  assert.match(bridge, /https:\/\/telegram\.org\/js\/telegram-web-app\.js/);
+  assert.match(bridge, /initializeTelegramWebApp/);
+  assert.match(bridge, /data-telegram-mini-app|dataset\.telegramMiniApp/);
+  assert.doesNotMatch(bridge, /initData|initDataUnsafe|fetch\(/i);
+  assert.match(styles, /--tg-viewport-stable-height/);
+  assert.match(styles, /--tg-theme-bg-color/);
+  assert.match(styles, /safe-area-inset-bottom/);
+});
+
 test("public guide route is isolated from dashboard data dependencies", () => {
   const pagePath = path.join(ROOT, "app", "guide", "page.tsx");
   assert.ok(fs.existsSync(pagePath), "guide page must exist");
