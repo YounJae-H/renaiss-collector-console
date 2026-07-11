@@ -17,6 +17,8 @@ This folder is the working documentation set for the hackathon submission.
 - `COMMAND_REFERENCE.md`: collector and operator commands.
 - `COMMAND_REFERENCE.md#dm-settings-panel`: Telegram administrator DM
   settings, probability ranges, card-tier controls, and scope switching.
+- `MINI_APP_DEPLOYMENT.md`: Vercel production deployment, browser verification,
+  Telegram menu-button connection, security boundary, and rollback procedure.
 - `SECURITY_AND_SCOPE.md`: secrets, wallet, database, and IP safety rules.
 
 ## Hackathon Materials

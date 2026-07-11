@@ -4,6 +4,7 @@ Tool track prototype for **Renaiss Tech Hackathon S1: AI, Game & Tool Sprint**.
 
 **[Open Telegram Bot](https://t.me/RenaissPackBot)** ·
 **[Operator Guide](https://github.com/YounJae-H/renaiss-collector-console/blob/main/docs/COMMAND_REFERENCE.md#dm-settings-panel)** ·
+**[Mini App Deployment](https://github.com/YounJae-H/renaiss-collector-console/blob/main/docs/MINI_APP_DEPLOYMENT.md)** ·
 **[Demo Runbook](https://github.com/YounJae-H/renaiss-collector-console/blob/main/docs/DEMO_RUNBOOK.md)** ·
 **[Architecture](https://github.com/YounJae-H/renaiss-collector-console/blob/main/docs/ARCHITECTURE.md)** ·
 **[Submission Pitch](https://github.com/YounJae-H/renaiss-collector-console/blob/main/docs/hackathon/submission-pitch.md)**
@@ -33,6 +34,7 @@ Start with:
 - `docs/SUBMISSION_CHECKLIST.md`: final submission checks.
 - `docs/ARCHITECTURE.md`: bot, dashboard, data, and runtime boundaries.
 - `docs/COMMAND_REFERENCE.md`: collector and operator commands.
+- `docs/MINI_APP_DEPLOYMENT.md`: Vercel deployment and Telegram menu-button setup.
 - `docs/SECURITY_AND_SCOPE.md`: secrets, wallet, database, and IP safety rules.
 
 Full documentation index:

@@ -599,6 +599,24 @@ test("guide mounts the official Telegram SDK bridge without identity handling", 
   assert.match(styles, /safe-area-inset-bottom/);
 });
 
+test("public docs expose the Mini App deployment and preserve its security boundary", () => {
+  const rootReadme = fs.readFileSync(path.resolve(ROOT, "..", "README.md"), "utf8");
+  const deployment = fs.readFileSync(
+    path.resolve(ROOT, "..", "docs", "MINI_APP_DEPLOYMENT.md"),
+    "utf8"
+  );
+
+  assert.match(rootReadme, /MINI_APP_DEPLOYMENT\.md/);
+  assert.match(deployment, /Root Directory.*`dashboard`/is);
+  assert.match(deployment, /Collector Guide/);
+  assert.match(deployment, /\/guide/);
+  assert.match(deployment, /read-only/i);
+  assert.match(deployment, /initData/i);
+  assert.match(deployment, /server/i);
+  assert.match(deployment, /validat/i);
+  assert.doesNotMatch(deployment, /RENAISS_BOT_TOKEN\s*=|postgres(?:ql)?:\/\//i);
+});
+
 test("public guide route is isolated from dashboard data dependencies", () => {
   const pagePath = path.join(ROOT, "app", "guide", "page.tsx");
   assert.ok(fs.existsSync(pagePath), "guide page must exist");
