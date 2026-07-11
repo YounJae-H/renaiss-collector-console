@@ -15,7 +15,9 @@ repositories and services outside the task boundary.
 ## Current Runtime
 
 - Dashboard URL: `http://127.0.0.1:3001/`
-- Public guide URL: `http://127.0.0.1:3001/guide` (no password)
+- Production public guide: `https://renaiss-collector-console.vercel.app/guide`
+  (no password)
+- Local public guide: `http://127.0.0.1:3001/guide` (no password)
 - Analytics dashboard: `http://127.0.0.1:3001/` (password protected)
 - Operator dashboard authentication must be configured locally through
   `RENAISS_DASHBOARD_PASSWORD` and `RENAISS_DASHBOARD_SESSION_SECRET` in ignored
@@ -27,6 +29,8 @@ repositories and services outside the task boundary.
 - Live bot start/status/stop scripts: `start_renaiss_bot.ps1`,
   `status_renaiss_bot.ps1`, `stop_renaiss_bot.ps1`
 - Telegram bot: `@RenaissPackBot`
+- The bot's default Telegram menu button is configured as the `Collector Guide`
+  web app and points to the production public guide URL.
 - Supabase is configured in ignored local env files.
 - The Telegram bot and port `3001` dashboard were running at the last
   verification on 2026-07-11 KST.
@@ -120,10 +124,11 @@ Use only the Renaiss product names above in public UI and documentation.
   Collection all use the same canonical files: `genesis_signal_001_v3.png`,
   `vault_prism_007_v3.png`, `collector_flame_014_v3.png`,
   `archive_key_021_v3.png`, and `origin_slab_099_v3.png`.
-- The guide is browser-ready UI for a future Mini App only. It does not load a
-  Telegram SDK or validate init data. Cards are fictional off-chain records and
-  wallet display is non-custodial: no minting, signing, custody, transfer, or
-  marketplace listing.
+- The guide is deployed as a read-only Telegram Mini App. It loads Telegram's
+  presentation SDK for `ready()`, `expand()`, theme, and viewport handling but
+  does not trust or validate `initData`, authenticate collectors, or read
+  private bot/database data. Cards are fictional off-chain records and wallet
+  display is non-custodial: no minting, signing, custody, transfer, or listing.
 - `renaiss collection` is the personal Grouped Album Collection. It aggregates
   every owned unique card with quantities, sends one image as a single photo,
   two through ten as a media group, and chunks larger results at ten with any
@@ -200,8 +205,10 @@ Last verified live checks:
 
 ## Suggested Next Work
 
-1. Open `@RenaissPackBot` in Telegram and verify `/start` or `renaiss` in DM.
-2. Add it only to an isolated demo group, disable BotFather privacy mode if
+1. Open `@RenaissPackBot` on Telegram mobile and desktop and verify the
+   `Collector Guide` menu button opens the Mini App.
+2. Verify `/start` or `renaiss` in DM, then add the bot only to an isolated demo
+   group. Disable BotFather privacy mode only if
    ordinary community messages should count, and run the collector demo flow.
 3. Refresh the dashboard and verify the new live room, collector, Credits, and
    drop records.

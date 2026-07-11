@@ -227,7 +227,7 @@ Manual Telegram QA:
 5. Commit and push the reviewed implementation.
 6. Import the GitHub repository into Vercel and deploy `dashboard`. Complete.
 7. Verify the production URL in an ordinary browser. Complete.
-8. Configure BotFather with the production `/guide` URL.
+8. Configure the bot menu button with the production `/guide` URL. Complete.
 9. Verify Telegram mobile and desktop behavior.
 10. Update README and operator documentation with the production Mini App URL. Complete.
 
