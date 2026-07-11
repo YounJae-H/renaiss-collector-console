@@ -18,6 +18,7 @@ export function isPublicDashboardPath(pathname: string): boolean {
     pathname === "/login" ||
     pathname === "/guide" ||
     pathname.startsWith("/guide/") ||
+    pathname.startsWith("/cards/") ||
     pathname.startsWith("/api/login") ||
     pathname.startsWith("/api/logout") ||
     pathname.startsWith("/_next") ||

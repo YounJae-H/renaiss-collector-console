@@ -45,7 +45,7 @@ export function CardGallery({ copy }: CardGalleryProps) {
                   </div>
                 ) : (
                   <img
-                    src={`/guide/cards/${card.filename}`}
+                    src={`/cards/${card.filename}`}
                     alt={`${card.name}, ${copy.rarityLabel}: ${rarity}, ${copy.gradeLabel}: ${card.grade}`}
                     onError={() => markFailed(card.filename)}
                   />

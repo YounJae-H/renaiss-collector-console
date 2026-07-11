@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import test from "node:test";
@@ -45,6 +46,10 @@ const telegramWebAppPath = path.join(ROOT, "lib", "telegram-webapp.ts");
 
 function read(relative) {
   return fs.readFileSync(path.join(ROOT, relative), "utf8");
+}
+
+function sha256(filename) {
+  return crypto.createHash("sha256").update(fs.readFileSync(filename)).digest("hex");
 }
 
 function commandFor(copy, command) {
@@ -194,49 +199,36 @@ test("guide card allowlist contains exactly the five canonical v3 files", () => 
   assert.deepEqual([...GUIDE_CARD_FILENAMES], expectedV3Files);
 });
 
-test("guide card response serves canonical images and rejects arbitrary filenames before reading", async () => {
-  const { createGuideCardResponse } = await import("../lib/guide-card-response.ts");
+test("public card copies match every canonical v3 card byte for byte", () => {
   const canonicalRoot = path.resolve(ROOT, "..", "assets", "cards");
-  const successfulReads = [];
-  const filename = expectedV3Files[0];
+  const publicRoot = path.resolve(ROOT, "public", "cards");
 
-  const response = await createGuideCardResponse(filename, {
-    allowedFilenames: GUIDE_CARD_FILENAMES,
-    root: canonicalRoot,
-    readFile: async (resolvedPath) => {
-      successfulReads.push(resolvedPath);
-      return new Uint8Array([137, 80, 78, 71]);
-    }
-  });
+  assert.deepEqual(
+    fs.readdirSync(publicRoot).filter((name) => name.endsWith(".png")).sort(),
+    [...expectedV3Files].sort()
+  );
 
-  assert.equal(response.status, 200);
-  assert.equal(response.headers.get("content-type"), "image/png");
-  assert.equal(response.headers.get("cache-control"), "public, max-age=31536000, immutable");
-  assert.deepEqual(successfulReads, [path.resolve(ROOT, "..", "assets", "cards", filename)]);
-
-  let rejectedReadCount = 0;
-  for (const rejected of ["not-allowed.png", "../.env", "%2e%2e%2f.env"]) {
-    const rejectedResponse = await createGuideCardResponse(rejected, {
-      allowedFilenames: GUIDE_CARD_FILENAMES,
-      root: canonicalRoot,
-      readFile: async () => {
-        rejectedReadCount += 1;
-        throw new Error("rejected filename reached file read");
-      }
-    });
-
-    assert.equal(rejectedResponse.status, 404, `${rejected} must be rejected`);
+  for (const filename of expectedV3Files) {
+    assert.equal(
+      sha256(path.join(publicRoot, filename)),
+      sha256(path.join(canonicalRoot, filename)),
+      `${filename} must match the canonical Telegram card asset`
+    );
   }
-  assert.equal(rejectedReadCount, 0);
 });
 
-test("guide route delegates file decisions to the executable helper", () => {
-  const route = read("app/guide/cards/[filename]/route.ts");
-  assert.match(route, /createGuideCardResponse/);
-  assert.match(route, /allowedFilenames: GUIDE_CARD_FILENAMES/);
-  assert.match(route, /readFile/);
-  assert.match(route, /root: path\.resolve\(process\.cwd\(\), "\.\.", "assets", "cards"\)/);
-  assert.match(route, /params: Promise<\{ filename: string \}>/);
+test("static guide card assets stay public while analytics routes stay private", () => {
+  assert.equal(isPublicDashboardPath(`/cards/${expectedV3Files[0]}`), true);
+  assert.equal(isPublicDashboardPath(`/guide/cards/${expectedV3Files[0]}`), true);
+  assert.equal(isPublicDashboardPath("/"), false);
+});
+
+test("card gallery uses deployable static card URLs", () => {
+  const gallery = read("components/guide/CardGallery.tsx");
+  assert.match(gallery, /src=\{`\/cards\/\$\{card\.filename\}`\}/);
+  assert.doesNotMatch(gallery, /\/guide\/cards\//);
+  assert.equal(fs.existsSync(path.join(ROOT, "app", "guide", "cards", "[filename]", "route.ts")), false);
+  assert.equal(fs.existsSync(path.join(ROOT, "lib", "guide-card-response.ts")), false);
 });
 
 test("guide chrome is hidden and the document defaults to English", () => {
@@ -814,7 +806,7 @@ test("gallery uses canonical cards with fallback and scoped CSS protects mobile 
 
   const gallery = fs.readFileSync(galleryPath, "utf8");
   assert.match(gallery, /GUIDE_CARDS/);
-  assert.match(gallery, /\/guide\/cards\//);
+  assert.match(gallery, /\/cards\//);
   assert.match(gallery, /onError/);
   assert.match(gallery, /failedFilenames/);
   assert.doesNotMatch(gallery, /@\/lib\/(?:kpi|db)/);
