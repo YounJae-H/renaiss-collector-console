@@ -558,29 +558,30 @@ test("guide-only sources do not import database or environment dependencies", ()
   }
 });
 
-test("Telegram environment adapter is browser-safe and read-only", async () => {
+test("Telegram adapter initializes presentation without identity data", async () => {
   assert.ok(fs.existsSync(telegramWebAppPath), "Telegram adapter module must exist");
 
   const source = fs.readFileSync(telegramWebAppPath, "utf8");
-  assert.doesNotMatch(source, /initData|sign|SDK|<script|fetch\(/i);
+  assert.doesNotMatch(source, /initData|initDataUnsafe|fetch\(|localStorage|sessionStorage/i);
 
-  const { getTelegramEnvironment } = await import("../lib/telegram-webapp.ts");
-  assert.deepEqual(getTelegramEnvironment(), { isTelegram: false, colorScheme: null });
-
-  const previousWindow = globalThis.window;
-  Object.defineProperty(globalThis, "window", {
-    configurable: true,
-    value: { Telegram: { WebApp: { colorScheme: "dark" } } }
-  });
-  try {
-    assert.deepEqual(getTelegramEnvironment(), { isTelegram: true, colorScheme: "dark" });
-  } finally {
-    if (previousWindow === undefined) {
-      delete globalThis.window;
-    } else {
-      Object.defineProperty(globalThis, "window", { configurable: true, value: previousWindow });
+  const { initializeTelegramWebApp } = await import("../lib/telegram-webapp.ts");
+  const calls = [];
+  const environment = initializeTelegramWebApp({
+    Telegram: {
+      WebApp: {
+        colorScheme: "dark",
+        ready: () => calls.push("ready"),
+        expand: () => calls.push("expand")
+      }
     }
-  }
+  });
+
+  assert.deepEqual(environment, { isTelegram: true, colorScheme: "dark" });
+  assert.deepEqual(calls, ["ready", "expand"]);
+  assert.deepEqual(initializeTelegramWebApp({}), { isTelegram: false, colorScheme: null });
+  assert.doesNotThrow(() => initializeTelegramWebApp({
+    Telegram: { WebApp: { ready: () => { throw new Error("old client"); } } }
+  }));
 });
 
 test("public guide route is isolated from dashboard data dependencies", () => {
